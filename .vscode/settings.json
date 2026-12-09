@@ -5,20 +5,28 @@
   "[java]": {
     "editor.formatOnSave": true,
     "editor.insertSpaces": true,
-    "editor.tabSize": 4
+    "editor.tabSize": 4,
+    "editor.quickSuggestions": {
+      "other": true,
+      "comments": false,
+      "strings": false
+    },
+    "editor.suggestOnTriggerCharacters": true,
+    "editor.snippetSuggestions": "top",
+    "editor.parameterHints.enabled": true
   },
+  "java.completion.guessMethodArguments": true,
+  "java.completion.importOrder": [
+    "java",
+    "javax",
+    "org",
+    "com"
+  ],
   "java.autobuild.enabled": true,
   "java.debug.settings.console": "integratedTerminal",
   "java.project.sourcePaths": [
-    "01 - Java Basics/12-09-2026",
     "01 - Java Basics/12-08-2026",
-    "02 - Control Statements",
-    "03 - Arrays and Strings",
-    "04 - OOPS",
-    "05 - Exception Handling",
-    "06 - Collections",
-    "07 - DSA",
-    "08 - Practice Programs"
+    "01 - Java Basics/12-09-2026"
   ],
   "workbench.colorTheme": "Glow Night",
   "glassit.alpha": 220,
