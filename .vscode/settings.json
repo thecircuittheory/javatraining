@@ -1,0 +1,33 @@
+{
+  "editor.formatOnSave": true,
+  "editor.insertSpaces": true,
+  "editor.tabSize": 4,
+  "[java]": {
+    "editor.formatOnSave": true,
+    "editor.insertSpaces": true,
+    "editor.tabSize": 4
+  },
+  "java.autobuild.enabled": true,
+  "java.debug.settings.console": "integratedTerminal",
+  "java.project.sourcePaths": [
+    "01 - Java Basics/12-09-2026",
+    "01 - Java Basics/12-08-2026",
+    "02 - Control Statements",
+    "03 - Arrays and Strings",
+    "04 - OOPS",
+    "05 - Exception Handling",
+    "06 - Collections",
+    "07 - DSA",
+    "08 - Practice Programs"
+  ],
+  "workbench.colorTheme": "Glow Night",
+  "glassit.alpha": 220,
+  "code-runner.executorMap": {
+    "java": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$workspaceRoot\\.vscode\\run-java.ps1\" -SourceFile '$fullFileName'"
+  },
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.showCommandInOutput": false,
+  "code-runner.showExecutionMessage": false,
+  "code-runner.runInTerminal": false,
+  "java.debug.settings.onBuildFailureProceed": true
+}

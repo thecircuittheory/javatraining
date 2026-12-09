@@ -1,0 +1,17 @@
+{
+  "name": "java-class-filename",
+  "displayName": "Java Class Filename",
+  "description": "Names saved Java files after their public class.",
+  "version": "1.0.0",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "activationEvents": [
+    "onLanguage:java"
+  ],
+  "main": "./extension.js"
+}
