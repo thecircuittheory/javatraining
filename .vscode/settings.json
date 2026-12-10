@@ -16,17 +16,13 @@
     "editor.parameterHints.enabled": true
   },
   "java.completion.guessMethodArguments": true,
-  "java.completion.importOrder": [
-    "java",
-    "javax",
-    "org",
-    "com"
-  ],
+  "java.completion.importOrder": ["java", "javax", "org", "com"],
   "java.autobuild.enabled": true,
   "java.debug.settings.console": "integratedTerminal",
   "java.project.sourcePaths": [
+    "01 - Java Basics/12-09-2026",
     "01 - Java Basics/12-08-2026",
-    "01 - Java Basics/12-09-2026"
+    "01 - Java Basics/12-10-2026"
   ],
   "workbench.colorTheme": "Glow Night",
   "glassit.alpha": 220,
