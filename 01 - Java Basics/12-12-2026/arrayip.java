@@ -2,19 +2,20 @@ import java.util.Scanner;
 
 public class arrayip {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        int[] numbers = new int[5];
+        Scanner s = new Scanner(System.in);
+        int n = 5;
+        int[] a = new int[n];
 
-        System.out.println("Enter 5 numbers:");
-        for (int i = 0; i < 5; i++) {
-            numbers[i] = scanner.nextInt();
+        System.out.println("Enter " + n + " numbers:");
+        for (int i = 0; i < n; i++) {
+            a[i] = s.nextInt();
         }
 
         System.out.println("Array elements:");
-        for (int i = 0; i < 5; i++) {
-            System.out.println(numbers[i]);
+        for (int i = 0; i < n; i++) {
+            System.out.println(a[i]);
         }
 
-        scanner.close();
+        s.close();
     }
 }
