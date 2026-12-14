@@ -10,7 +10,7 @@
                 "-ExecutionPolicy",
                 "Bypass",
                 "-Command",
-                "$sources = Get-ChildItem -Path '${workspaceFolder}' -Recurse -Filter *.java | Where-Object { $_.FullName -notlike '*\\bin\\*' }; if (-not $sources) { Write-Host 'No Java source files found.'; exit 0 }; javac -encoding UTF-8 $sources.FullName; exit $LASTEXITCODE"
+                "$output = Join-Path '${workspaceFolder}' 'bin'; New-Item -ItemType Directory -Force -Path $output | Out-Null; $sources = Get-ChildItem -Path '${workspaceFolder}' -Recurse -Filter *.java | Where-Object { $_.FullName -notlike '*\\bin\\*' }; if (-not $sources) { Write-Host 'No Java source files found.'; exit 0 }; javac -encoding UTF-8 -classpath $output -d $output $sources.FullName; exit $LASTEXITCODE"
             ],
             "group": {
                 "kind": "build",

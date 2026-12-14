@@ -24,8 +24,10 @@
     "01 - Java Basics/12-09-2026",
     "01 - Java Basics/12-08-2026",
     "01 - Java Basics/12-11-2026",
-    "01 - Java Basics/12-12-2026"
+    "01 - Java Basics/12-12-2026",
+    "02 - DSA/Week 2/12-14-2026"
   ],
+  "java.project.outputPath": "bin",
   "workbench.colorTheme": "Glow Night",
   "glassit.alpha": 220,
   "code-runner.executorMap": {
@@ -34,6 +36,6 @@
   "code-runner.clearPreviousOutput": true,
   "code-runner.showCommandInOutput": false,
   "code-runner.showExecutionMessage": false,
-  "code-runner.runInTerminal": false,
+  "code-runner.runInTerminal": true,
   "java.debug.settings.onBuildFailureProceed": true
 }

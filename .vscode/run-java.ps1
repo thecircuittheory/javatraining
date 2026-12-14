@@ -121,12 +121,17 @@ try {
     )
     $sourcePath = ($sourceRoots | Select-Object -Unique) -join [IO.Path]::PathSeparator
 
-    & javac -encoding UTF-8 -sourcepath $sourcePath $source
+    $outputDirectory = Join-Path $workspaceRoot "bin"
+    if (-not (Test-Path -LiteralPath $outputDirectory)) {
+        New-Item -ItemType Directory -Path $outputDirectory | Out-Null
+    }
+
+    & javac -encoding UTF-8 -classpath $outputDirectory -d $outputDirectory -sourcepath $sourcePath $source
     if ($LASTEXITCODE -ne 0) {
         $exitCode = $LASTEXITCODE
     } else {
         [Console]::WriteLine()
-        & java -cp $sourcePath $mainClass
+        & java -cp $outputDirectory $mainClass
         $exitCode = $LASTEXITCODE
         Write-Output ""
     }
