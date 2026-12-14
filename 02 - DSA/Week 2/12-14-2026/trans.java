@@ -12,21 +12,17 @@ public class trans {
         int[][] a = new int[r][c];
 
         System.out.println("Enter the matrix:");
-        for (int i = 0; i < r; i++) {
-            for (int j = 0; j < c; j++) {
+        for (int i = 0; i < r; i++)
+            for (int j = 0; j < c; j++)
                 a[i][j] = s.nextInt();
-            }
-        }
 
         System.out.println("Transpose:");
         for (int i = 0; i < c; i++) {
-            for (int j = 0; j < r; j++) {
+            for (int j = 0; j < r; j++)
                 System.out.print(a[j][i] + " ");
-            }
             System.out.println();
         }
 
         s.close();
     }
-
 }
