@@ -12,7 +12,7 @@ public class trans {
         int[][] a = new int[r][c];
         int[][] t = new int[c][r];
 
-        System.out.println("Enter " + (r * c) + " numbers:");
+        System.out.println("Enter the matrix:");
         for (int i = 0; i < r; i++) {
             for (int j = 0; j < c; j++) {
                 a[i][j] = s.nextInt();
