@@ -10,20 +10,18 @@ public class trans {
         int c = s.nextInt();
 
         int[][] a = new int[r][c];
-        int[][] t = new int[c][r];
 
         System.out.println("Enter the matrix:");
         for (int i = 0; i < r; i++) {
             for (int j = 0; j < c; j++) {
                 a[i][j] = s.nextInt();
-                t[j][i] = a[i][j];
             }
         }
 
         System.out.println("Transpose:");
         for (int i = 0; i < c; i++) {
             for (int j = 0; j < r; j++) {
-                System.out.print(t[i][j] + " ");
+                System.out.print(a[j][i] + " ");
             }
             System.out.println();
         }
