@@ -17,6 +17,10 @@ public class strings {
         System.out.println("Uppercase b: " + b.toUpperCase());
         System.out.println("Lowercase b: " + b.toLowerCase());
         System.out.println("Contains 'the' in b: " + b.contains("the"));
+        System.out.println("Index of 'e' in b: " + b.indexOf('e'));
+        System.out.println("Last index of 'e' in b: " + b.lastIndexOf('e'));
+        System.out.println("Does b start with 'pra': " + b.startsWith("pra"));
+        System.out.println("Does b end with 'sh': " + b.endsWith("sh"));
         System.out.println("a equals c: " + a.equals(c));
         System.out.println("b equals d: " + b.equals(d));
     }
