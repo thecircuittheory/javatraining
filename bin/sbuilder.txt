@@ -1,0 +1,99 @@
+STRINGBUILDER NOTES
+===================
+
+StringBuilder stores text that can be changed without creating a new String
+every time. It is useful when building or modifying text repeatedly.
+
+CREATING A STRINGBUILDER
+------------------------
+StringBuilder sb = new StringBuilder();          // Empty builder
+StringBuilder sb = new StringBuilder("text");    // Start with text
+StringBuilder sb = new StringBuilder(32);        // Set initial capacity
+
+COMMON METHODS
+--------------
+sb.append(value);                  Add a value to the end.
+sb.insert(index, value);           Insert a value at an index.
+sb.replace(start, end, text);      Replace characters from start to end.
+sb.delete(start, end);             Delete characters from start to end.
+sb.deleteCharAt(index);            Delete one character.
+sb.charAt(index);                  Read a character.
+sb.setCharAt(index, character);    Change a character.
+sb.length();                       Get the number of characters.
+sb.capacity();                     Get the allocated storage capacity.
+sb.ensureCapacity(size);           Request at least the given capacity.
+sb.setLength(size);                Change the length; extending adds null characters.
+sb.substring(start, end);          Get part of the text as a String.
+sb.indexOf(text);                  Find the first occurrence; returns -1 if absent.
+sb.lastIndexOf(text);              Find the last occurrence.
+sb.reverse();                      Reverse the text in place.
+sb.toString();                     Convert the contents to an immutable String.
+
+INDEX RULE
+----------
+Indexes start at 0. For methods with a start and end index, start is included
+and end is excluded. For example, delete(1, 4) removes indexes 1, 2, and 3.
+
+EXAMPLE WALK-THROUGH
+--------------------
+Start with:
+StringBuilder text = new StringBuilder("Java");
+Output: Start: Java
+
+Append " is fun":
+text.append(" is fun");
+Output: append: Java is fun
+
+Insert "really " at index 5:
+text.insert(5, "really ");
+Output: insert: Java really is fun
+
+Replace "really" with "great":
+text.replace(5, 11, "great");
+Output: replace: Java great is fun
+
+Delete " is":
+text.delete(10, 13);
+Output: delete: Java great fun
+
+Append "!" and remove its last character:
+text.append("!");
+text.deleteCharAt(text.length() - 1);
+Output: deleteCharAt: Java great fun
+
+Read and change the character at index 5:
+text.charAt(5);
+Output: charAt(5): g
+text.setCharAt(5, 'G');
+Output: setCharAt: Java Great fun
+
+Get the length and capacity:
+text.length();
+Output: length: 14
+text.capacity();
+Output: capacity: 20
+
+Request a capacity of at least 50:
+text.ensureCapacity(50);
+Output: capacity after ensureCapacity(50): usually 50 or greater
+
+Get a substring and search for text:
+text.substring(5, 10);
+Output: substring(5, 10): Great
+text.indexOf("fun");
+Output: indexOf("fun"): 11
+text.lastIndexOf("a");
+Output: lastIndexOf("a"): 8
+
+Reverse the contents:
+text.reverse();
+Output: reverse: nuf taerG avaJ
+
+Convert to a regular String:
+String result = text.toString();
+Output: toString: Java Great fun
+
+Change a builder's length:
+StringBuilder lengthExample = new StringBuilder("Hello!");
+lengthExample.setLength(5);
+Output: setLength(5): Hello
