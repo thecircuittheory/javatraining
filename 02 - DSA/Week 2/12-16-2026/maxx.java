@@ -14,7 +14,7 @@ public class maxx {
             max = (x > max) ? x : max;
         }
 
-        System.out.printf("Maximum value: %d%n", max);
+        System.out.println("Maximum value :" + max);
         s.close();
     }
 }
