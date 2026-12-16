@@ -8,7 +8,7 @@ public class maxx {
         int c = s.nextInt();
         int max = Integer.MIN_VALUE;
 
-        System.out.printf("Enter %d integers: ", r * c);
+        System.out.println("Enter the matrxix :");
         for (int i = 0; i < r * c; i++) {
             int x = s.nextInt();
             max = (x > max) ? x : max;
