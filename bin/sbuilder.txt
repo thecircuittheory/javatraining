@@ -1,99 +1,195 @@
 STRINGBUILDER NOTES
 ===================
 
-StringBuilder stores text that can be changed without creating a new String
-every time. It is useful when building or modifying text repeatedly.
+StringBuilder stores changeable text. Its methods modify the same builder
+instead of creating a new String each time.
 
-CREATING A STRINGBUILDER
-------------------------
-StringBuilder sb = new StringBuilder();          // Empty builder
-StringBuilder sb = new StringBuilder("text");    // Start with text
-StringBuilder sb = new StringBuilder(32);        // Set initial capacity
-
-COMMON METHODS
---------------
-sb.append(value);                  Add a value to the end.
-sb.insert(index, value);           Insert a value at an index.
-sb.replace(start, end, text);      Replace characters from start to end.
-sb.delete(start, end);             Delete characters from start to end.
-sb.deleteCharAt(index);            Delete one character.
-sb.charAt(index);                  Read a character.
-sb.setCharAt(index, character);    Change a character.
-sb.length();                       Get the number of characters.
-sb.capacity();                     Get the allocated storage capacity.
-sb.ensureCapacity(size);           Request at least the given capacity.
-sb.setLength(size);                Change the length; extending adds null characters.
-sb.substring(start, end);          Get part of the text as a String.
-sb.indexOf(text);                  Find the first occurrence; returns -1 if absent.
-sb.lastIndexOf(text);              Find the last occurrence.
-sb.reverse();                      Reverse the text in place.
-sb.toString();                     Convert the contents to an immutable String.
+Each example below is separate. Run one example inside a Java main method.
 
 INDEX RULE
 ----------
-Indexes start at 0. For methods with a start and end index, start is included
+Indexes start at 0. For methods with start and end indexes, start is included
 and end is excluded. For example, delete(1, 4) removes indexes 1, 2, and 3.
 
-EXAMPLE WALK-THROUGH
---------------------
-Start with:
-StringBuilder text = new StringBuilder("Java");
-Output: Start: Java
+1. CREATE A STRINGBUILDER
+-------------------------
+Start empty:
+StringBuilder sb = new StringBuilder();
+System.out.println(sb);
+Output:
 
-Append " is fun":
-text.append(" is fun");
-Output: append: Java is fun
+Start with text:
+StringBuilder sb = new StringBuilder("Hi");
+System.out.println(sb);
+Output:
+Hi
 
-Insert "really " at index 5:
-text.insert(5, "really ");
-Output: insert: Java really is fun
+Set an initial capacity:
+StringBuilder sb = new StringBuilder(30);
+System.out.println(sb.length());
+Output:
+0
 
-Replace "really" with "great":
-text.replace(5, 11, "great");
-Output: replace: Java great is fun
+2. append(value)
+----------------
+Adds text to the end.
 
-Delete " is":
-text.delete(10, 13);
-Output: delete: Java great fun
+StringBuilder sb = new StringBuilder("Hello");
+sb.append(" world");
+System.out.println(sb);
+Output:
+Hello world
 
-Append "!" and remove its last character:
-text.append("!");
-text.deleteCharAt(text.length() - 1);
-Output: deleteCharAt: Java great fun
+3. insert(index, value)
+-----------------------
+Inserts text before the character at the given index.
 
-Read and change the character at index 5:
-text.charAt(5);
-Output: charAt(5): g
-text.setCharAt(5, 'G');
-Output: setCharAt: Java Great fun
+StringBuilder sb = new StringBuilder("Hello!");
+sb.insert(5, " there");
+System.out.println(sb);
+Output:
+Hello there!
 
-Get the length and capacity:
-text.length();
-Output: length: 14
-text.capacity();
-Output: capacity: 20
+4. replace(start, end, text)
+----------------------------
+Replaces characters from start (included) to end (excluded).
 
-Request a capacity of at least 50:
-text.ensureCapacity(50);
-Output: capacity after ensureCapacity(50): usually 50 or greater
+StringBuilder sb = new StringBuilder("I like cats");
+sb.replace(7, 11, "dogs");
+System.out.println(sb);
+Output:
+I like dogs
 
-Get a substring and search for text:
-text.substring(5, 10);
-Output: substring(5, 10): Great
-text.indexOf("fun");
-Output: indexOf("fun"): 11
-text.lastIndexOf("a");
-Output: lastIndexOf("a"): 8
+5. delete(start, end)
+---------------------
+Deletes characters from start (included) to end (excluded).
 
-Reverse the contents:
-text.reverse();
-Output: reverse: nuf taerG avaJ
+StringBuilder sb = new StringBuilder("Hello there!");
+sb.delete(5, 11);
+System.out.println(sb);
+Output:
+Hello!
 
-Convert to a regular String:
-String result = text.toString();
-Output: toString: Java Great fun
+6. deleteCharAt(index)
+----------------------
+Deletes one character at the given index.
 
-Change a builder's length:
-StringBuilder lengthExample = new StringBuilder("Hello!");
-lengthExample.setLength(5);
-Output: setLength(5): Hello
+StringBuilder sb = new StringBuilder("Hello!");
+sb.deleteCharAt(5);
+System.out.println(sb);
+Output:
+Hello
+
+7. charAt(index)
+----------------
+Returns the character at the given index. It does not change the builder.
+
+StringBuilder sb = new StringBuilder("Java");
+System.out.println(sb.charAt(1));
+Output:
+a
+
+8. setCharAt(index, character)
+------------------------------
+Changes the character at the given index.
+
+StringBuilder sb = new StringBuilder("Java");
+sb.setCharAt(0, 'L');
+System.out.println(sb);
+Output:
+Lava
+
+9. length()
+-----------
+Returns the number of characters.
+
+StringBuilder sb = new StringBuilder("Hello");
+System.out.println(sb.length());
+Output:
+5
+
+10. capacity()
+--------------
+Returns the builder's allocated storage capacity, which can be larger than
+its length.
+
+StringBuilder sb = new StringBuilder("Hi");
+System.out.println(sb.capacity());
+Output:
+18
+
+11. ensureCapacity(size)
+------------------------
+Requests capacity for at least the given number of characters.
+
+StringBuilder sb = new StringBuilder("Hi");
+sb.ensureCapacity(40);
+System.out.println(sb.capacity() >= 40);
+Output:
+true
+
+12. setLength(size)
+-------------------
+Changes the number of characters. A shorter length truncates the text.
+
+StringBuilder sb = new StringBuilder("Hello!");
+sb.setLength(5);
+System.out.println(sb);
+Output:
+Hello
+
+Increasing the length adds null characters:
+StringBuilder sb = new StringBuilder("Hi");
+sb.setLength(4);
+System.out.println(sb.length());
+Output:
+4
+
+13. substring(start, end)
+-------------------------
+Returns part of the text as a String. Start is included; end is excluded.
+
+StringBuilder sb = new StringBuilder("Hello world");
+System.out.println(sb.substring(6, 11));
+Output:
+world
+
+14. indexOf(text)
+-----------------
+Returns the index of the first match, or -1 if there is no match.
+
+StringBuilder sb = new StringBuilder("one two one");
+System.out.println(sb.indexOf("two"));
+System.out.println(sb.indexOf("three"));
+Output:
+4
+-1
+
+15. lastIndexOf(text)
+---------------------
+Returns the index of the last match.
+
+StringBuilder sb = new StringBuilder("one two one");
+System.out.println(sb.lastIndexOf("one"));
+Output:
+8
+
+16. reverse()
+-------------
+Reverses the builder's contents in place.
+
+StringBuilder sb = new StringBuilder("Java");
+sb.reverse();
+System.out.println(sb);
+Output:
+avaJ
+
+17. toString()
+--------------
+Creates a regular, immutable String from the builder's contents.
+
+StringBuilder sb = new StringBuilder("Hello");
+String result = sb.toString();
+System.out.println(result);
+Output:
+Hello
