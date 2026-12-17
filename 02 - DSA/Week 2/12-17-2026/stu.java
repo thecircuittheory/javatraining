@@ -4,9 +4,9 @@ public class stu {
     double m;
 
     void display() {
-        System.out.println("Name: " + n);
-        System.out.println("Roll number: " + r);
-        System.out.println("Marks: " + m);
+        System.out.printf("Name: %s\n", n);
+        System.out.printf("Roll number: %d\n", r);
+        System.out.printf("Marks: %.2f\n", m);
     }
 
     public static void main(String[] a) {
