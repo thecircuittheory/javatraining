@@ -12,7 +12,7 @@ public class stu {
     public static void main(String[] a) {
         stu s = new stu();
         s.n = "Pratheesh";
-        s.r = 1;
+        s.r = 67;
         s.m = 95.5;
         s.display();
     }
