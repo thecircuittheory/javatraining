@@ -11,15 +11,3 @@ public class typeconversion {
         System.out.println("long : " + d);
     }
 }
-
-// Widening (Automatic):
-// byte -> short -> int -> long -> float -> double
-// char ---------> int -> long -> float -> double
-
-// Narrowing (Manual):
-// double -> float -> long -> int -> short -> byte
-// double -> float -> long -> int -> char
-
-// String: Not part of numeric type conversion.
-// int -> String : String.valueOf(a)
-// String -> int : Integer.parseInt(s)
