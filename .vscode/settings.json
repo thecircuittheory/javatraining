@@ -20,14 +20,8 @@
   "java.autobuild.enabled": true,
   "java.debug.settings.console": "integratedTerminal",
   "java.project.sourcePaths": [
-    "02 - DSA/Week 2/12-14-2026",
-    "01 - Java Basics/12-12-2026",
-    "01 - Java Basics/12-11-2026",
-    "01 - Java Basics/12-10-2026",
-    "01 - Java Basics/12-09-2026",
-    "01 - Java Basics/12-08-2026",
-    "02 - DSA/Week 2/12-16-2026",
-    "02 - DSA/Week 2/12-15-2026"
+    "01 - Java Basics",
+    "02 - DSA"
   ],
   "java.project.outputPath": "bin",
   "workbench.colorTheme": "Glow Night",
