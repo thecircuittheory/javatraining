@@ -21,14 +21,17 @@
   "java.debug.settings.console": "integratedTerminal",
   "java.project.sourcePaths": [
     "01 - Java Basics",
-    "02 - DSA"
+    "02 - DSA",
+    "03 - OOP"
   ],
   "java.project.outputPath": "bin",
+  "java.templates.newFile.enabled": false,
   "workbench.colorTheme": "Glow Night",
   "glassit.alpha": 220,
   "code-runner.executorMap": {
     "java": "powershell -NoProfile -ExecutionPolicy Bypass -File \"$workspaceRoot\\.vscode\\run-java.ps1\" -SourceFile '$fullFileName'"
   },
+  "code-runner.ignoreSelection": true,
   "code-runner.clearPreviousOutput": true,
   "code-runner.showCommandInOutput": false,
   "code-runner.showExecutionMessage": false,
