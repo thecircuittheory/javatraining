@@ -3,8 +3,8 @@ public class baltop {
         int total = a + b;
         double average = (double) total / 2.0;
 
-        System.out.printf("Total marks: %d%n", total);
-        System.out.printf("Average marks: %.2f%n", average);
+        System.out.printf("Ttl : %d\n", total);
+        System.out.printf("Avg : %.2f\n", average);
     }
 
     public static void main(String[] args) {
