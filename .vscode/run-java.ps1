@@ -122,6 +122,17 @@ try {
     $sourcePath = ($sourceRoots | Select-Object -Unique) -join [IO.Path]::PathSeparator
 
     $outputDirectory = Join-Path $workspaceRoot "bin"
+    foreach ($topLevelRoot in @("01 - Java Basics", "02 - DSA", "03 - OOP")) {
+        $resolvedRoot = [IO.Path]::GetFullPath((Join-Path $workspaceRoot $topLevelRoot))
+        $rootPrefix = $resolvedRoot.TrimEnd([IO.Path]::DirectorySeparatorChar) + [IO.Path]::DirectorySeparatorChar
+        $resolvedSource = [IO.Path]::GetFullPath($source)
+        if ($resolvedSource.StartsWith($rootPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+            $sourceFileName = $resolvedSource.Substring($rootPrefix.Length)
+            $relativeDirectory = Split-Path -Parent $sourceFileName
+            $outputDirectory = Join-Path $outputDirectory $relativeDirectory
+            break
+        }
+    }
     if (-not (Test-Path -LiteralPath $outputDirectory)) {
         New-Item -ItemType Directory -Path $outputDirectory | Out-Null
     }
