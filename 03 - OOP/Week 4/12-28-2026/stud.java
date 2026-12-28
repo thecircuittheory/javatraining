@@ -10,11 +10,14 @@ public class stud {
                 throw new InvalidMarksException();
             System.out.printf(m >= 35 ? "Pass\n" : "Fail\n");
         } catch (InvalidMarksException e) {
-            System.out.printf("Invalid marks\n");
+            System.out.printf("Invalid marks: %s\n", e.getMessage());
         }
         sc.close();
     }
 }
 
 class InvalidMarksException extends Exception {
+    InvalidMarksException() {
+        super("marks must be between 0 and 100");
+    }
 }
