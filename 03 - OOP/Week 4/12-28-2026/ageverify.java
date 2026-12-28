@@ -10,7 +10,7 @@ public class ageverify {
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter age:");
+        System.out.print("Enter age: ");
         int age = sc.nextInt();
         try {
             checkage(age);
