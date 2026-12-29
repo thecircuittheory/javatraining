@@ -2,17 +2,18 @@ import java.util.Scanner;
 
 public class stud {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.printf("Enter marks: ");
-        int m = sc.nextInt();
-        try {
-            if (m < 0 || m > 100)
-                throw new InvalidMarksException();
-            System.out.printf(m >= 35 ? "Pass\n" : "Fail\n");
-        } catch (InvalidMarksException e) {
-            System.out.printf("Invalid marks: %s\n", e.getMessage());
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.printf("Enter marks: ");
+            int m = sc.nextInt();
+            try {
+                if (m < 0 || m > 100) {
+                    throw new InvalidMarksException();
+                }
+                System.out.printf(m >= 35 ? "Pass\n" : "Fail\n");
+            } catch (InvalidMarksException e) {
+                System.out.printf("Invalid marks: %s\n", e.getMessage());
+            }
         }
-        sc.close();
     }
 }
 
