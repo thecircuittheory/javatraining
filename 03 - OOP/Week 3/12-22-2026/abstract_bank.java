@@ -1,15 +1,15 @@
-abstract class payment {
+abstract class AbstractPayment {
     String method;
 
-    payment(String method) {
+    AbstractPayment(String method) {
         this.method = method;
     }
 
     abstract void pay();
 }
 
-class UPIPayment extends payment {
-    UPIPayment() {
+class AbstractUPIPayment extends AbstractPayment {
+    AbstractUPIPayment() {
         super("UPI");
     }
 
@@ -19,7 +19,7 @@ class UPIPayment extends payment {
     }
 }
 
-class Netbanking extends payment {
+class Netbanking extends AbstractPayment {
     Netbanking() {
         super("Netbanking");
     }
@@ -30,7 +30,7 @@ class Netbanking extends payment {
     }
 }
 
-class Creditcard extends payment {
+class Creditcard extends AbstractPayment {
     Creditcard() {
         super("Creditcard");
     }
@@ -43,7 +43,7 @@ class Creditcard extends payment {
 
 public class abstract_bank {
     public static void main(String[] args) {
-        UPIPayment u = new UPIPayment();
+        AbstractUPIPayment u = new AbstractUPIPayment();
         Netbanking n = new Netbanking();
         Creditcard c = new Creditcard();
         u.pay();

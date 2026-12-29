@@ -21,7 +21,7 @@ class Bank {
     }
 }
 
-class Main {
+class BankDemo {
     public static void main(String[] args) {
         Bank b = new Bank(1000);
 
